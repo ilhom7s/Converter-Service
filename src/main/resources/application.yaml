@@ -30,4 +30,5 @@ app:
       convert-results: convert-results
       convert-success-result: convert-success-event
   scheduler:
+    rate-seconds: 15
     rate-ms: 5000

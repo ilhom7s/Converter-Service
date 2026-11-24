@@ -37,7 +37,8 @@ public class OutBoxMessage {
     @Column(name = "publish_at")
     private Instant publishAt;
     private boolean sent = false;
-    private int retry = 0;
+    @Column(name = "retry_count")
+    private int retryCount = 0;
     @EqualsAndHashCode.Include
     @Column(name = "user_id",unique = true,nullable = false)
     private Long userId;

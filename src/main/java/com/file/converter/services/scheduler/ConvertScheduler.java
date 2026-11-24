@@ -8,6 +8,7 @@ import com.file.converter.repository.OutBoxMessageRepository;
 import com.file.converter.services.FileService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -31,7 +32,7 @@ public class ConvertScheduler {
     private String convertSuccessTopic;
 
 
-    @Scheduled(fixedDelayString = "${app.scheduler.rate-ms}")
+    @Scheduled(fixedDelayString = "${app.scheduler.rate-seconds}",timeUnit = TimeUnit.SECONDS)
     @SchedulerLock(name = "InboxPublisher", lockAtMostFor = "PT30S", lockAtLeastFor = "PT1S")
     public void handleEventToConvert(){
         List<InboxMessage> listOfNotProceedEvents = consumerInboxRepository.findByProceedFalseAndRetryCountLessThan(Constants.MAX_RETRY_CONSUMER, PageRequest.of(0,Constants.BATCHSIZE));
@@ -75,7 +76,7 @@ public class ConvertScheduler {
         }
     }
     private void markFailed(OutBoxMessage outBoxMessage){
-        outBoxMessage.setRetry(outBoxMessage.getRetry()+1);
+        outBoxMessage.setRetryCount(outBoxMessage.getRetryCount()+1);
         outBoxMessage.setLastRetryAttempt(Instant.now());
         outBoxMessageRepository.save(outBoxMessage);
     }

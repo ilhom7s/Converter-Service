@@ -19,7 +19,7 @@ public class FileToConvertListener {
         InboxMessage inboxMessage = new InboxMessage();
         inboxMessage.setMessageId(messageId);
         inboxMessage.setTopic(consumerRecord.topic());
-        inboxMessage.setPayload(consumerRecord.value());
+        inboxMessage.setPayLoad(consumerRecord.value());
         consumerInboxRepository.save(inboxMessage);
     }
 }

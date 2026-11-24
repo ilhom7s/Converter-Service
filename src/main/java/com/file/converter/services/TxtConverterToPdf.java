@@ -37,14 +37,10 @@ public class TxtConverterToPdf implements Converter{
             for(String line:text.split("\\R",-1)){
                 document.add(new Paragraph(line.isEmpty() ? " " : line,font));
             }
+            document.close();
         }
         catch (DocumentException| IOException exception){
             throw new FailedException(String.format("Не удалось конвертировать txt в pdf"),exception);
-        }
-        finally {
-            if(document.isOpen()){
-                document.close();
-            }
         }
         return memory.toByteArray();
     }

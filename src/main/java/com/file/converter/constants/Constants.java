@@ -1,5 +1,8 @@
 package com.file.converter.constants;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -16,5 +19,6 @@ public class Constants {
     public static final String STRING_SLASH = "/";
     public static final String TWO_DOT = "..";
     public static final char DOT = '.';
+    public static final Pageable PAGEABLE = PageRequest.of(0,50);
 
 }

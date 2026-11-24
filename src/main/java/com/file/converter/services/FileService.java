@@ -93,7 +93,7 @@ public class FileService {
                 try{
                     process(prefix+name,data,depth+1);
                 }
-                catch (IllegalArgumentException exception){
+                catch (IllegalArgumentException | FailedException exception){
                     log.warn("Файл {} из архива пропущен {}",zipEntry.getName(),exception.getMessage());
                 }
             }
