@@ -19,7 +19,7 @@ public class ShedulerConfig {
         return new JdbcTemplateLockProvider(
                 JdbcTemplateLockProvider.Configuration.builder()
                         .withJdbcTemplate(new JdbcTemplate(dataSource))
-                        .usingDbTime() // время берётся из БД, а не с часов инстанса
+                        .usingDbTime()
                         .build());
     }
 }

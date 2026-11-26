@@ -32,7 +32,7 @@ public class InboxMessage {
     @Column(nullable = false)
     @EqualsAndHashCode.Include
     private String topic;
-    @Column(name = "play_load",nullable = false)
+    @Column(name = "pay_load",nullable = false)
     @EqualsAndHashCode.Include
     private String payLoad;
     @Column(name = "processed_at")

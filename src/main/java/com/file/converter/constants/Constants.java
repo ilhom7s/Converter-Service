@@ -20,5 +20,6 @@ public class Constants {
     public static final String TWO_DOT = "..";
     public static final char DOT = '.';
     public static final Pageable PAGEABLE = PageRequest.of(0,50);
+    public static final String SUCCEED_MESSAGE = "Succeed";
 
 }

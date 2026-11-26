@@ -3,6 +3,7 @@ package com.file.converter.services.scheduler;
 import com.file.converter.constants.Constants;
 import com.file.converter.entity.InboxMessage;
 import com.file.converter.entity.OutBoxMessage;
+import com.file.converter.entity.OutBoxStatus;
 import com.file.converter.repository.ConsumerInboxRepository;
 import com.file.converter.repository.OutBoxMessageRepository;
 import com.file.converter.services.FileService;
@@ -58,26 +59,40 @@ public class ConvertScheduler {
         for(OutBoxMessage outBoxMessage: outBoxMessageList){
             try{
                 String key = String.format("User-%d",outBoxMessage.getUserId());
-                kafkaTemplate.send(convertSuccessTopic,key,outBoxMessage.getPlayLoad()).get(5, TimeUnit.SECONDS);
+                kafkaTemplate.send(convertSuccessTopic,key,outBoxMessage.getPayLoad()).get(5, TimeUnit.SECONDS);
                 outBoxMessage.setSendAt(Instant.now());
                 outBoxMessage.setSent(true);
                 outBoxMessage.setPublishAt(Instant.now());
+                outBoxMessage.setOutBoxStatus(OutBoxStatus.SUCCESS);
+                outBoxMessage.setEventMessage(key+Constants.SUCCEED_MESSAGE);
                 outBoxMessageRepository.save(outBoxMessage);
             }
             catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                markFailed(outBoxMessage);
+                markFailed(outBoxMessage,e.getMessage());
                 return;
 
             } catch (ExecutionException | TimeoutException e) {
-                markFailed(outBoxMessage);
+                markFailed(outBoxMessage,e.getMessage());
                 log.error("Не удалось отправить outbox-сообщение {} в Kafka", outBoxMessage.getId(), e);
             }
         }
     }
-    private void markFailed(OutBoxMessage outBoxMessage){
+
+    @Scheduled(fixedDelayString = "${app.scheduler.failed-status-time.rate-seconds}",timeUnit = TimeUnit.SECONDS)
+    @SchedulerLock(name = "outboxFailedEvents",lockAtMostFor = "PT30S",lockAtLeastFor = "PT1S")
+    public void handleFailedEvents(){
+        List<OutBoxMessage> outBoxMessageList = outBoxMessageRepository.findBySentFalseAndRetryCountMoreOrEqualThan(Constants.MAX_RETRY_CONSUMER,Constants.PAGEABLE);
+        for(OutBoxMessage outBoxMessage:outBoxMessageList){
+            outBoxMessage.setOutBoxStatus(OutBoxStatus.FAILED);
+            outBoxMessageRepository.save(outBoxMessage);
+        }
+    }
+
+    private void markFailed(OutBoxMessage outBoxMessage,String message){
         outBoxMessage.setRetryCount(outBoxMessage.getRetryCount()+1);
         outBoxMessage.setLastRetryAttempt(Instant.now());
+        outBoxMessage.setEventMessage(message);
         outBoxMessageRepository.save(outBoxMessage);
     }
 }

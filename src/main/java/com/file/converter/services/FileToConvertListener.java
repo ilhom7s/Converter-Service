@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 @AllArgsConstructor
 public class FileToConvertListener {
     private final ConsumerInboxRepository consumerInboxRepository;
-    @KafkaListener(topics = "convert-request",groupId = "convert-group")
+    @KafkaListener(topics = "${app.kafka.topics.convert-request}",groupId = "${app.kafka.consumer.consumer-group}")
     @Transactional
     public void receivedFileToConvert(ConsumerRecord<String,String> consumerRecord){
         String messageId = String.format("%s - %s - %s",consumerRecord.topic(),consumerRecord.partition(),consumerRecord.offset());

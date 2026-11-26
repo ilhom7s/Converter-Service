@@ -103,7 +103,7 @@ public class ConvertSchedulerTest {
     private OutBoxMessage createOutBox(){
         OutBoxMessage outBoxMessage = new OutBoxMessage();
         outBoxMessage.setUserId(1L);
-        outBoxMessage.setPlayLoad("java.pdf");
+        outBoxMessage.setPayLoad("java.pdf");
         return outBoxMessage;
 
     }

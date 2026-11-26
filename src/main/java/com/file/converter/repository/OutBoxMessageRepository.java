@@ -9,4 +9,6 @@ import java.util.UUID;
 
 public interface OutBoxMessageRepository extends JpaRepository<OutBoxMessage, UUID> {
     List<OutBoxMessage> findBySentFalseAndRetryCountLessThan(int maxRetry, Pageable pageable);
+    List<OutBoxMessage> findBySentFalseAndRetryCountMoreOrEqualThan(int maxRetry,Pageable pageable);
+
 }

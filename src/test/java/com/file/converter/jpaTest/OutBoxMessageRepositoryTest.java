@@ -37,7 +37,7 @@ public class OutBoxMessageRepositoryTest {
     void findNotSent(){
         OutBoxMessage outBoxMessage = new OutBoxMessage();
         outBoxMessage.setUserId(1L);
-        outBoxMessage.setPlayLoad("File.pdf");
+        outBoxMessage.setPayLoad("File.pdf");
         outBoxMessageRepository.save(outBoxMessage);
         assertEquals(List.of(outBoxMessage),outBoxMessageRepository.findBySentFalseAndRetryCountLessThan(Constants.MAX_RETRY_CONSUMER, Constants.PAGEABLE));
     }

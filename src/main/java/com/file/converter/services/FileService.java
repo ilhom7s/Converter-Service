@@ -49,7 +49,7 @@ public class FileService {
             try {
                 OutBoxMessage outBoxMessage = new OutBoxMessage();
                 outBoxMessage.setPublishAt(Instant.now());
-                outBoxMessage.setPlayLoad(newFileName);
+                outBoxMessage.setPayLoad(newFileName);
                 outBoxMessageRepository.save(outBoxMessage);
             } catch (RuntimeException exception) {
                 minioService.removeFile(newFileName);

@@ -1,6 +1,20 @@
 spring:
   application:
     name: converter
+  datasource:
+    url: jdbc:postgresql://localhost:5432/
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibenate.dialect.PostgreSQLDialect
+
   kafka:
     bootstrap-servers: localhost:29092,localhost:29093,localhost:29094
     producer:
@@ -25,10 +39,18 @@ minio:
   bucket: ${MINIO_BUCKET:converter}
 app:
   kafka:
+    topic-config:
+      topic-partitions: 3
+      partitions-replicas: 3
+    consumer:
+      consumer-group: convert-group
     topics:
       convert-request: convert-request
       convert-results: convert-results
       convert-success-result: convert-success-event
+
   scheduler:
     rate-seconds: 15
     rate-ms: 5000
+    failed-status-time:
+      rate-seconds: 2
