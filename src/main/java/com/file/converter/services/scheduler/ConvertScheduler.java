@@ -39,7 +39,7 @@ public class ConvertScheduler {
         List<InboxMessage> listOfNotProceedEvents = consumerInboxRepository.findByProceedFalseAndRetryCountLessThan(Constants.MAX_RETRY_CONSUMER, PageRequest.of(0,Constants.BATCHSIZE));
         for(InboxMessage inboxMessage: listOfNotProceedEvents){
             try{
-                fileService.convertFile(inboxMessage.getPayLoad());
+                fileService.convertFile(inboxMessage.getPayLoad(),inboxMessage.getFileKey());
                 inboxMessage.setProceed(true);
                 inboxMessage.setProcessedAt(Instant.now());
             }
@@ -58,7 +58,7 @@ public class ConvertScheduler {
 
         for(OutBoxMessage outBoxMessage: outBoxMessageList){
             try{
-                String key = String.format("User-%d",outBoxMessage.getUserId());
+                String key = outBoxMessage.getFileKey();
                 kafkaTemplate.send(convertSuccessTopic,key,outBoxMessage.getPayLoad()).get(5, TimeUnit.SECONDS);
                 outBoxMessage.setSendAt(Instant.now());
                 outBoxMessage.setSent(true);

@@ -17,6 +17,7 @@ public class FileToConvertListener {
         String messageId = String.format("%s - %s - %s",consumerRecord.topic(),consumerRecord.partition(),consumerRecord.offset());
         if(consumerInboxRepository.existsByMessageId(messageId))return;
         InboxMessage inboxMessage = new InboxMessage();
+        inboxMessage.setFileKey(consumerRecord.key());
         inboxMessage.setMessageId(messageId);
         inboxMessage.setTopic(consumerRecord.topic());
         inboxMessage.setPayLoad(consumerRecord.value());

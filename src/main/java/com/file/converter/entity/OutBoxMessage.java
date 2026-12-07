@@ -51,5 +51,7 @@ public class OutBoxMessage {
     private OutBoxStatus outBoxStatus;
     @Column(name = "event_message")
     private String EventMessage;
+    @Column(name = "file_key",unique = true,nullable = false)
+    private String fileKey;
 
 }

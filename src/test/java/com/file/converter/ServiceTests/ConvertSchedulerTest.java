@@ -55,10 +55,10 @@ public class ConvertSchedulerTest {
         when(consumerInboxRepository.findByProceedFalseAndRetryCountLessThan(Constants.MAX_RETRY_CONSUMER,Constants.PAGEABLE))
                 .thenReturn(List.of(inboxMessage));
         FailedException exception = new FailedException(null,null);
-        doThrow(exception).when(fileService).convertFile("java.txt");
+        doThrow(exception).when(fileService).convertFile("java.txt","uuid-7");
         convertScheduler.handleEventToConvert();
         verify(consumerInboxRepository,times(1)).findByProceedFalseAndRetryCountLessThan(Constants.MAX_RETRY_CONSUMER,Constants.PAGEABLE);
-        verify(fileService,times(1)).convertFile("java.txt");
+        verify(fileService,times(1)).convertFile("java.txt","uuid7");
         ArgumentCaptor<InboxMessage> argumentCaptor = ArgumentCaptor.forClass(InboxMessage.class);
         verify(consumerInboxRepository,times(1)).save(argumentCaptor.capture());
         assertEquals(1,argumentCaptor.getValue().getRetryCount());

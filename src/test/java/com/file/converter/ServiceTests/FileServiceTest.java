@@ -48,7 +48,7 @@ public class FileServiceTest {
         when(minioService.downloadFile("java.txt")).thenReturn(content);
         when(converters.supportsFile("text/plain")).thenReturn(true);
         when(converters.convert(content)).thenReturn(convertedPdf);
-        fileService.convertFile("java.txt");
+        fileService.convertFile("java.txt","uuid-7");
         verify(minioService,times(1)).uploadFile(any(String.class),eq(convertedPdf));
         ArgumentCaptor<OutBoxMessage> captor = ArgumentCaptor.forClass(OutBoxMessage.class);
         verify(outBoxMessageRepository,times(1)).save(captor.capture());
@@ -60,7 +60,7 @@ public class FileServiceTest {
         String fileName = "java.svg";
         when(minioService.downloadFile(fileName)).thenReturn(content);
         when(tika.detect(content,fileName)).thenReturn("application/svg");
-        assertThatThrownBy(()->fileService.convertFile(fileName)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(()->fileService.convertFile(fileName,"uuid7")).isInstanceOf(IllegalArgumentException.class);
         verify(converters,times(1)).supportsFile(any(String.class));
         verify(converters,never()).convert(content);
     }
@@ -74,7 +74,7 @@ public class FileServiceTest {
         when(converters.convert(content)).thenReturn(converted);
         RuntimeException dbError = new RuntimeException();
         when(outBoxMessageRepository.save(any(OutBoxMessage.class))).thenThrow(dbError);
-        assertThatThrownBy(()->fileService.convertFile(fileToConvertName)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(()->fileService.convertFile(fileToConvertName,"uuid-7")).isInstanceOf(RuntimeException.class);
         verify(minioService,times(1)).removeFile(any(String.class));
     }
 }

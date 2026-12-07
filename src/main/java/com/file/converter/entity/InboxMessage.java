@@ -42,4 +42,7 @@ public class InboxMessage {
     private Integer retryCount = 0;
     @Column(name = "received_at")
     private Instant receivedAt = Instant.now();
+    @Column(name = "file_key",nullable = false,unique = true)
+    private String fileKey;
+
 }

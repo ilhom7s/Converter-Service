@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-column-fileKey-to-consumer-inbox
+      author: Ilhomjon
+      changes:
+        - addColumn:
+            tableName: consumer_inbox
+            columns:
+              - column:
+                  name: file_key
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
