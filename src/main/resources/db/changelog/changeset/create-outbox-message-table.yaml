@@ -1,0 +1,54 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-outbox-message-table
+      author: Ilhomjon
+      changes:
+        - createTable:
+            tableName: outbox_message
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_outbox_message
+                    nullable: false
+              - column:
+                  name: sent_at
+                  type: timestamp with time zone
+              - column:
+                  name: pay_load
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: publish_at
+                  type: timestamp with time zone
+              - column:
+                  name: sent
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: retry_count
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_outbox_message_user_id
+              - column:
+                  name: last_retry_attempt
+                  type: timestamp with time zone
+              - column:
+                  name: outbox_status
+                  type: varchar(255)
+              - column:
+                  name: event_message
+                  type: varchar(255)

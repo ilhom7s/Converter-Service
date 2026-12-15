@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-column-to-outbox-table
+      author: Ilhomjon
+      changes:
+        - addColumn:
+            tableName: outbox_message
+            columns:
+              - column:
+                  name: file_key
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
