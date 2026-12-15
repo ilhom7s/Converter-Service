@@ -15,10 +15,7 @@ public class Constants {
     public static final String SUPPORTED_TEXT_FILE_TYPE = "text/plain";
     public static final int BATCHSIZE = 50;
     public static final char SLASH = '/';
-    public static final String PDF_EXTENSION = ".pdf";
     public static final String STRING_SLASH = "/";
-    public static final String TWO_DOT = "..";
-    public static final char DOT = '.';
     public static final Pageable PAGEABLE = PageRequest.of(0,50);
     public static final String SUCCEED_MESSAGE = "Succeed";
 

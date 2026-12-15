@@ -23,7 +23,7 @@ import java.util.zip.ZipOutputStream;
 @Service
 @AllArgsConstructor
 @Slf4j
-public class FileService {
+public class FileService{
     private final MinioService minioService;
     private final List<Converter> converters;
     private final OutBoxMessageRepository outBoxMessageRepository;
